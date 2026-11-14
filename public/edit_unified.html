@@ -38,6 +38,15 @@
         gap: 10px;
       }
 
+      .app-version-badge {
+        font-size: 12px;
+        font-weight: 500;
+        color: #6200ea;
+        background: #ede7f6;
+        padding: 2px 8px;
+        border-radius: 10px;
+      }
+
       .common-header-nav {
         display: flex;
         gap: 15px;
@@ -320,6 +329,7 @@
       <h1>
         <span style="font-size: 24px">🔌</span>
         Harmony2FreeboxRCMapper - Edit
+        <span class="app-version-badge" data-app-version hidden></span>
       </h1>
       <div class="common-header-nav">
         <button id="toggleBtn" onclick="toggleExecution()" style="margin-right: 15px" title="Active/Désactive l'exécution de TOUTES les règles (utile pour déboguer)">⏸️ Disable All</button>
@@ -662,24 +672,11 @@
 
     <div class="common-footer" style="background: white; padding: 15px 30px; border-top: 1px solid #e0e0e0; text-align: center; color: #666; font-size: 13px; margin-top: 40px;">
       <div>
-        Harmony2FreeboxRCMapper <span class="version" style="font-weight: 500; color: #6200ea;" id="appVersion">v1.1.0</span>
+        Harmony2FreeboxRCMapper <span class="version" style="font-weight: 500; color: #6200ea;" data-app-version></span>
       </div>
       <div style="margin-top: 5px; font-size: 12px; color: #999;">
         © 2025 - Licensed under MIT
       </div>
     </div>
 
-    <script>
-      // Charger la version depuis l'API
-      (async function loadVersion() {
-        try {
-          const response = await fetch('/api/version');
-          const data = await response.json();
-          if (data.success && data.version) {
-            document.getElementById('appVersion').textContent = 'v' + data.version;
-          }
-        } catch (err) {
-          console.error('Error loading version:', err);
-        }
-      })();
-    </script>
+    <script src="/js/version.js"></script>

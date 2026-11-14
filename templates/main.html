@@ -34,6 +34,7 @@
       <h1>
         <span style="font-size: 24px">🔌</span>
         Harmony2FreeboxRCMapper - Main
+        <span class="app-version-badge" data-app-version hidden></span>
       </h1>
       <div class="common-header-nav">
         <button id="toggleBtn" onclick="toggleExecution()" style="margin-right: 15px" title="Active/Désactive l'exécution de TOUTES les règles (utile pour déboguer)">
@@ -149,7 +150,7 @@ Loading...</pre
 
     <div class="common-footer">
       <div>
-        Harmony2FreeboxRCMapper <span class="version" id="appVersion">v1.0.0</span>
+        Harmony2FreeboxRCMapper <span class="version" data-app-version></span>
       </div>
       <div class="copyright">
         © 2025 - Licensed under MIT
@@ -238,21 +239,9 @@ Loading...</pre
         }
       })();
 
-      // Charger la version depuis l'API
-      (async function loadVersion() {
-        try {
-          const response = await fetch('/api/version');
-          const data = await response.json();
-          if (data.success && data.version) {
-            document.getElementById('appVersion').textContent = 'v' + data.version;
-          }
-        } catch (err) {
-          console.error('Error loading version:', err);
-        }
-      })();
-
       // Charger l'état initial
       loadStatus();
     </script>
+    <script src="/js/version.js"></script>
   </body>
 </html>
